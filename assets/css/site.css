@@ -164,6 +164,24 @@ section > .picks:first-child { margin-top: 0; }
 }
 .statement-body p { color: var(--dim); max-width: 56ch; }
 
+/* the one photograph of a face on the site. No frame and no shadow — the page
+   has neither — it just loses its edges into the ground it sits on, which is
+   why the dark end of the picture has to meet --stage. */
+.statement-col { display: grid; gap: clamp(1.7rem, 3.2vw, 2.6rem); align-content: start; }
+.portrait { position: relative; margin: 0; max-width: 21rem; }
+.portrait img {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 26%;
+  filter: saturate(0.95) contrast(1.03);
+}
+.portrait::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to bottom, transparent 46%, var(--stage) 100%),
+    linear-gradient(to right, transparent 64%, color-mix(in oklab, var(--stage) 92%, transparent) 100%),
+    linear-gradient(to left, transparent 86%, color-mix(in oklab, var(--stage) 70%, transparent) 100%);
+}
+
 .lead { font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.55; max-width: 44ch; color: var(--light); }
 
 /* ─── three strands ───────────────────────────────────────────── */

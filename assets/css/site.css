@@ -182,7 +182,7 @@ section > .picks:first-child { margin-top: 0; }
   background:
     linear-gradient(to bottom, transparent 44%, var(--stage) 100%),
     linear-gradient(to right, transparent 34%, var(--stage) 100%),
-    linear-gradient(to top, transparent 82%, color-mix(in oklab, var(--stage) 75%, transparent) 100%),
+    linear-gradient(to top, transparent 58%, var(--stage) 100%),
     linear-gradient(to left, transparent 90%, color-mix(in oklab, var(--stage) 45%, transparent) 100%);
 }
 

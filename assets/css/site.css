@@ -180,7 +180,9 @@ section > .picks:first-child { margin-top: 0; }
 }
 .portrait::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 76% 74% at 50% 44%, transparent 38%, var(--stage) 100%);
+  /* the ellipse has to reach full --stage by the box edge or it leaves a
+     visible side; 76% of the width never got there. */
+  background: radial-gradient(ellipse 58% 54% at 50% 45%, transparent 26%, var(--stage) 92%);
 }
 
 .lead { font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.55; max-width: 44ch; color: var(--light); }

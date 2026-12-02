@@ -117,7 +117,7 @@ section > .picks:first-child { margin-top: 0; }
 }
 .hero > .wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: 3rem 1.25rem; }
 .hero-name {
-  font-size: clamp(2.9rem, 10.2vw, 9rem);
+  font-size: clamp(2.5rem, 8.4vw, 7.2rem);
   font-weight: 800; line-height: 0.85; letter-spacing: -0.04em;
   margin-bottom: 1.6rem;
 }
@@ -166,24 +166,21 @@ section > .picks:first-child { margin-top: 0; }
 
 /* the one photograph of a face on the site. No frame and no shadow — the page
    has neither — it just loses its edges into the ground it sits on, which is
-   why the dark end of the picture has to meet --stage. */
-.statement-col { display: grid; gap: clamp(1.7rem, 3.2vw, 2.6rem); align-content: start; }
-.portrait { position: relative; margin: 0; max-width: 21rem; }
+   why the dark end of the picture has to meet --stage. Centred under the two
+   text columns, so the vignette can run out evenly on every side rather than
+   holding one edge to a column line. */
+.portrait {
+  position: relative; margin: clamp(2.4rem, 5vw, 4rem) auto 0;
+  width: min(25rem, 74vw);
+}
 .portrait img {
   display: block; width: 100%; height: auto;
   aspect-ratio: 4 / 5; object-fit: cover; object-position: 47% 24%;
   filter: saturate(0.95) contrast(1.04) brightness(0.93);
 }
-/* the left edge stays near-crisp because it lines up with the text column —
-   it reads as the edge of a column, not of a photograph. The other three
-   run out into the page, hardest on the right where the lit wall sits. */
 .portrait::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
-  background:
-    linear-gradient(to bottom, transparent 44%, var(--stage) 100%),
-    linear-gradient(to right, transparent 34%, var(--stage) 100%),
-    linear-gradient(to top, transparent 58%, var(--stage) 100%),
-    linear-gradient(to left, transparent 90%, color-mix(in oklab, var(--stage) 45%, transparent) 100%);
+  background: radial-gradient(ellipse 76% 74% at 50% 44%, transparent 38%, var(--stage) 100%);
 }
 
 .lead { font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.55; max-width: 44ch; color: var(--light); }

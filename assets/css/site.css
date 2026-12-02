@@ -169,10 +169,12 @@ section > .picks:first-child { margin-top: 0; }
    why the dark end of the picture has to meet --stage. Centred under the two
    text columns, so the vignette can run out evenly on every side rather than
    holding one edge to a column line. */
-.portrait {
-  position: relative; margin: clamp(2.4rem, 5vw, 4rem) auto 0;
-  width: min(25rem, 74vw);
+.portraits {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: start;
+  gap: clamp(0.4rem, 1.6vw, 1.6rem);
+  margin-top: clamp(2.2rem, 4.5vw, 3.6rem);
 }
+.portrait { position: relative; margin: 0; width: min(21rem, 80vw); }
 .portrait img {
   display: block; width: 100%; height: auto;
   aspect-ratio: 4 / 5; object-fit: cover; object-position: 47% 24%;
@@ -184,6 +186,7 @@ section > .picks:first-child { margin-top: 0; }
      visible side; 76% of the width never got there. */
   background: radial-gradient(ellipse 58% 54% at 50% 45%, transparent 26%, var(--stage) 92%);
 }
+.portrait:nth-child(2) img { object-position: 52% 34%; }
 
 .lead { font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.55; max-width: 44ch; color: var(--light); }
 

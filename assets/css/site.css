@@ -171,15 +171,19 @@ section > .picks:first-child { margin-top: 0; }
 .portrait { position: relative; margin: 0; max-width: 21rem; }
 .portrait img {
   display: block; width: 100%; height: auto;
-  aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 26%;
-  filter: saturate(0.95) contrast(1.03);
+  aspect-ratio: 4 / 5; object-fit: cover; object-position: 47% 24%;
+  filter: saturate(0.95) contrast(1.04) brightness(0.93);
 }
+/* the left edge stays near-crisp because it lines up with the text column —
+   it reads as the edge of a column, not of a photograph. The other three
+   run out into the page, hardest on the right where the lit wall sits. */
 .portrait::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(to bottom, transparent 46%, var(--stage) 100%),
-    linear-gradient(to right, transparent 64%, color-mix(in oklab, var(--stage) 92%, transparent) 100%),
-    linear-gradient(to left, transparent 86%, color-mix(in oklab, var(--stage) 70%, transparent) 100%);
+    linear-gradient(to bottom, transparent 44%, var(--stage) 100%),
+    linear-gradient(to right, transparent 34%, var(--stage) 100%),
+    linear-gradient(to top, transparent 82%, color-mix(in oklab, var(--stage) 75%, transparent) 100%),
+    linear-gradient(to left, transparent 90%, color-mix(in oklab, var(--stage) 45%, transparent) 100%);
 }
 
 .lead { font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.55; max-width: 44ch; color: var(--light); }

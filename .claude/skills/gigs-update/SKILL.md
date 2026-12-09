@@ -59,9 +59,25 @@ sorts by date — but keeping upcoming dates near the top makes the file easier 
   note: 'One or two sentences: who is playing, what kind of night, set times.',
   video: 'YOUTUBE_ID',         // optional, a past set
   playlist: 'PLAYLIST_ID',     // optional, a whole night in several clips
-  links: [{ label: 'The announcement', url: '…' }]   // never the venue — venueUrl already links it
+  links: [{ label: 'The announcement', url: '…' }]   // extras only — see below
 }
 ```
+
+### Which links an entry carries
+
+**The venue's own page is the link, always.** Put it in `venueUrl` and nowhere else —
+the renderer turns the venue name under the title into that link. It is where someone
+books, reserves or checks the door price, so every gig has it and it comes first.
+
+**`links` is for extra promotion that exists in addition to it** — a teaser reel, an
+Instagram post announcing the night, a write-up. Nothing else. If the venue page is
+all there is, leave `links` out entirely; an entry with no extras is the normal case,
+not an incomplete one.
+
+Never put the venue in `links`. It printed "Blue Note Taipei" on the row twice, to the
+same page, on four entries before anyone noticed. `extraLinks()` in `calendar.js` now
+filters out any link whose url matches `venueUrl`, so the mistake is invisible rather
+than fixed — do not rely on it.
 
 A standing commitment is written once, not twelve times a year:
 

@@ -59,7 +59,7 @@ sorts by date — but keeping upcoming dates near the top makes the file easier 
   note: 'One or two sentences: who is playing, what kind of night, set times.',
   video: 'YOUTUBE_ID',         // optional, a past set
   playlist: 'PLAYLIST_ID',     // optional, a whole night in several clips
-  links: [{ label: 'The announcement', url: '…' }]
+  links: [{ label: 'The announcement', url: '…' }]   // never the venue — venueUrl already links it
 }
 ```
 

@@ -112,7 +112,7 @@
     if (e.venue) body.appendChild(venueLine(e));
     if (e.note) body.appendChild(el('p', 'note', e.note));
 
-    if (e.video || e.playlist || (e.links && e.links.length)) {
+    if (e.video || e.playlist || extraLinks(e).length) {
       var links = el('p', 'entry-links');
       if (e.video) {
         var v = el('a', null, 'Watch the set');
@@ -124,7 +124,7 @@
         pl.href = 'https://www.youtube.com/playlist?list=' + e.playlist;
         links.appendChild(pl);
       }
-      (e.links || []).forEach(function (l) {
+      extraLinks(e).forEach(function (l) {
         var a = el('a', null, l.label);
         a.href = l.url;
         links.appendChild(a);
@@ -133,6 +133,12 @@
     }
     li.appendChild(body);
     return li;
+  }
+
+  /* the venue name is already a link when venueUrl is set, so an entry that
+     also lists the venue under links would print it twice, to the same place */
+  function extraLinks(e) {
+    return (e.links || []).filter(function (l) { return l.url !== e.venueUrl; });
   }
 
   function venueLine(e) {
@@ -165,12 +171,12 @@
      most of these are 4:3 or taller, so centring them cuts the players' heads
      off; the second number is how far down the photograph the band sits. */
   var STAGE_SHOTS = [
-    { src: 'assets/img/blue-note-stage.jpg?v=89', pos: '50% 50%' },
-    { src: 'assets/img/stage-1.jpg?v=89',         pos: '50% 16%' },
-    { src: 'assets/img/stage-2.jpg?v=89',         pos: '50% 14%' },
-    { src: 'assets/img/stage-3.jpg?v=89',         pos: '50% 42%' },
-    { src: 'assets/img/stage-5.jpg?v=89',         pos: '50% 42%' },
-    { src: 'assets/img/stage-4.jpg?v=89',         pos: '50% 50%' }
+    { src: 'assets/img/blue-note-stage.jpg?v=90', pos: '50% 50%' },
+    { src: 'assets/img/stage-1.jpg?v=90',         pos: '50% 16%' },
+    { src: 'assets/img/stage-2.jpg?v=90',         pos: '50% 14%' },
+    { src: 'assets/img/stage-3.jpg?v=90',         pos: '50% 42%' },
+    { src: 'assets/img/stage-5.jpg?v=90',         pos: '50% 42%' },
+    { src: 'assets/img/stage-4.jpg?v=90',         pos: '50% 50%' }
   ];
   var SHOT_HOLD = 10000;   /* ms each photograph stays */
 
@@ -237,9 +243,9 @@
       card.appendChild(el('h2', null, next.title));
       if (next.venue) card.appendChild(venueLine(next));
       if (next.note) card.appendChild(el('p', 'note', next.note));
-      if (next.links) {
+      if (extraLinks(next).length) {
         var nl = el('p', 'entry-links');
-        next.links.forEach(function (l) { var a = el('a', null, l.label); a.href = l.url; nl.appendChild(a); });
+        extraLinks(next).forEach(function (l) { var a = el('a', null, l.label); a.href = l.url; nl.appendChild(a); });
         card.appendChild(nl);
       }
       nextHost.appendChild(card);

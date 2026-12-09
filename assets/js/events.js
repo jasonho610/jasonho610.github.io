@@ -11,7 +11,7 @@
  *   playlist optional YouTube playlist id, when a whole night was filmed
  *   snow     true to let it snow over the card when this one is next up
  *   repeat   "first-saturday" for a residency — the next few dates are worked out for you
- *   links    optional [{ label, url }]
+ *   links    optional [{ label, url }] — not the venue, venueUrl already links it
  *   tbc      true if the date is not confirmed
  */
 
@@ -38,8 +38,7 @@ window.EVENTS = [
     venue: 'Blue Note Taipei',
     venueUrl: 'https://www.bluenotetaipei.com/events/tai-bei-lan-diao-zhou-wu-te-yan-bian-xing-chong-jue-shi-le-tuan-2026-12-11-21-30',
     poster: 'https://static.wixstatic.com/media/973c52_3459b97f8eab48bc957d0632f8612dc6~mv2.jpg/v1/fill/w_900,h_900,al_c/973c52_3459b97f8eab48bc957d0632f8612dc6~mv2.jpg',
-    note: 'The Blue Note’s Friday night series. Two decades of playing together and a long run of festival work at home and abroad, across the standard repertoire. 21:30 to 23:30.',
-    links: [{ label: 'Blue Note Taipei', url: 'https://www.bluenotetaipei.com/events/tai-bei-lan-diao-zhou-wu-te-yan-bian-xing-chong-jue-shi-le-tuan-2026-12-11-21-30' }]
+    note: 'The Blue Note’s Friday night series. Two decades of playing together and a long run of festival work at home and abroad, across the standard repertoire. 21:30 to 23:30.'
   },
   {
     date: '2026-12-12', kind: 'gig',
@@ -47,8 +46,7 @@ window.EVENTS = [
     venue: 'Blue Note Taipei',
     venueUrl: 'https://www.bluenotetaipei.com/events/tai-bei-lan-diao-zhou-liu-te-yan-wu-ye-xun-si-zhong-zou-2026-12-12-21-30',
     poster: 'https://static.wixstatic.com/media/973c52_8ba0e9fa00e74e01912130c9b5955cb3~mv2.jpg/v1/fill/w_900,h_900,al_c/973c52_8ba0e9fa00e74e01912130c9b5955cb3~mv2.jpg',
-    note: 'Feature guest. The Blue Note’s Saturday night series — cool jazz from the quartet Kaoru Uno has led since the Japanese pianist settled in Taipei decades ago. 21:30 to 23:30.',
-    links: [{ label: 'Blue Note Taipei', url: 'https://www.bluenotetaipei.com/events/tai-bei-lan-diao-zhou-liu-te-yan-wu-ye-xun-si-zhong-zou-2026-12-12-21-30' }]
+    note: 'Feature guest. The Blue Note’s Saturday night series — cool jazz from the quartet Kaoru Uno has led since the Japanese pianist settled in Taipei decades ago. 21:30 to 23:30.'
   },
   {
     date: '2026-12-23', kind: 'gig',
@@ -75,10 +73,7 @@ window.EVENTS = [
     venueUrl: 'https://www.bluenotetaipei.com/events/tai-bei-lan-diao-zhou-liu-te-yan-wu-ye-xun-si-zhong-zou-2026-11-28-21-30',
     poster: 'https://static.wixstatic.com/media/973c52_8ba0e9fa00e74e01912130c9b5955cb3~mv2.jpg/v1/fill/w_900,h_900,al_c/973c52_8ba0e9fa00e74e01912130c9b5955cb3~mv2.jpg',
     note: 'Feature guest, with Tom Huang on piano. The Blue Note’s Saturday night series — cool jazz from the quartet Kaoru Uno has led since the Japanese pianist settled in Taipei decades ago. 21:30 to 23:30.',
-    links: [
-      { label: 'Blue Note Taipei', url: 'https://www.bluenotetaipei.com/events/tai-bei-lan-diao-zhou-liu-te-yan-wu-ye-xun-si-zhong-zou-2026-11-28-21-30' },
-      { label: 'Tom Huang', url: 'https://jazznode.com/zh/artists/%E9%BB%83%E6%B5%A9%E7%91%84' }
-    ]
+    links: [{ label: 'Tom Huang', url: 'https://jazznode.com/zh/artists/%E9%BB%83%E6%B5%A9%E7%91%84' }]
   },
   {
     date: '2026-11-29', kind: 'gig',
@@ -87,10 +82,7 @@ window.EVENTS = [
     venueUrl: 'https://www.bluenotetaipei.com/events/tai-bei-lan-diao-zhou-ri-te-yan-h',
     poster: 'https://static.wixstatic.com/media/973c52_084a51377f1f4368855c8c8325b4f866~mv2.png/v1/fill/w_900,h_900,al_c/973c52_084a51377f1f4368855c8c8325b4f866~mv2.png',
     note: 'Two tenor saxophones on one stage — soul jazz, bebop and hard bop. With Iming Lin, Yu Chen Wu, Chiala Lee and Chi-lung Hsieh.',
-    links: [
-      { label: 'Blue Note Taipei', url: 'https://www.bluenotetaipei.com/events/tai-bei-lan-diao-zhou-ri-te-yan-h' },
-      { label: 'The announcement', url: 'https://www.instagram.com/p/DfryUjmgV6E/' }
-    ]
+    links: [{ label: 'The announcement', url: 'https://www.instagram.com/p/DfryUjmgV6E/' }]
   },
 
   {

@@ -69,10 +69,14 @@ sorts by date — but keeping upcoming dates near the top makes the file easier 
 the renderer turns the venue name under the title into that link. It is where someone
 books, reserves or checks the door price, so every gig has it and it comes first.
 
-**`links` is for extra promotion that exists in addition to it** — a teaser reel, an
-Instagram post announcing the night, a write-up. Nothing else. If the venue page is
-all there is, leave `links` out entirely; an entry with no extras is the normal case,
-not an incomplete one.
+**`links` is for what the venue page does not already carry.** Two kinds qualify:
+
+- promotion made for the night — a teaser reel, an announcement post, a write-up;
+- someone on the bandstand worth reading about — a guest's or a dep's own page, when
+  the venue's listing does not name them. Jason's own pages never go here.
+
+If the venue page is all there is, leave `links` out entirely; an entry with no extras
+is the normal case, not an incomplete one.
 
 Never put the venue in `links`. It printed "Blue Note Taipei" on the row twice, to the
 same page, on four entries before anyone noticed. `extraLinks()` in `calendar.js` now
